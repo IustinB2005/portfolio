@@ -1,0 +1,36 @@
+name: Update YouTube subscribers
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch subscriber count
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          if [ -z "$YT_API_KEY" ]; then
+            echo "No YT_API_KEY secret set — skipping (edit subs.json by hand)."
+            exit 0
+          fi
+          COUNT=$(curl -fsS "https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=@iustin_bogdan05&key=$YT_API_KEY" \
+            | jq -r '.items[0].statistics.subscriberCount // empty')
+          if [ -z "$COUNT" ]; then echo "Could not read count"; exit 1; fi
+          OLD=$(jq -r '.count' subs.json)
+          echo "Subscribers: $OLD -> $COUNT"
+          if [ "$COUNT" != "$OLD" ]; then
+            jq --argjson c "$COUNT" --arg d "$(date -u +%F)" '.count=$c | .updated=$d' subs.json > subs.tmp && mv subs.tmp subs.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Update subscriber count: $COUNT"
+            git push
+          fi

@@ -68,3 +68,18 @@
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px}
   @media (max-width:340px){ .grid{grid-template-columns:1fr} }
+  /* Subscriber milestone bar */
+  .subs{display:block;margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--card);
+        border:1px solid var(--line);transition:border-color .15s,transform .15s}
+  .subs:hover{border-color:var(--text);transform:translateY(-2px)}
+  .subs-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .subs-label{font-size:13px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px}
+  .subs-label svg{width:16px;height:16px;fill:#ff0033}
+  .subs-num{font-weight:700;font-size:15px}
+  .subs-num span:last-child{color:var(--muted);font-weight:500}
+  .subs-track{height:10px;border-radius:999px;background:var(--line);margin:12px 0 8px;overflow:hidden}
+  .subs-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff0033,#ff5a1f);
+             transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .subs-bottom{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .subs-bottom b{color:var(--text);font-weight:600}
+  @media (prefers-reduced-motion: reduce){ .subs-fill{transition:none} }
