@@ -2,7 +2,7 @@ name: Update YouTube subscribers
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours
+    - cron: "7 * * * *"   # every hour
   workflow_dispatch:          # "Run workflow" button in the Actions tab
 
 permissions:
